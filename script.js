@@ -21,7 +21,7 @@ function saveCompletedSession() {
   localStorage.setItem("completedSessions", JSON.stringify(completedSessions));
 }
 
-const alarm = new Audio("audio.mp3");
+const alarm = new Audio("alarm.mp3");
 start.disabled = false;
 pause.disabled = true;
 checkbox.checked = false;
@@ -32,13 +32,15 @@ let currentSession =
 function saveCurrentSession() {
   localStorage.setItem("currentSession", JSON.stringify(currentSession));
 }
-
-let sessionDuration =
-  currentSession === "work" ? 1500 : currentSession === "break" ? 300 : 600;
+function renderSessionDuration() {
+  let sessionDuration =
+    currentSession === "work" ? 1500 : currentSession === "break" ? 300 : 600;
+  return sessionDuration;
+}
 
 let savedTime = JSON.parse(localStorage.getItem("timeleft"));
 
-let timeLeft = savedTime !== null ? savedTime : sessionDuration;
+let timeLeft = savedTime !== null ? savedTime : renderSessionDuration();
 
 function savetimeLeft() {
   localStorage.setItem("timeleft", JSON.stringify(timeLeft));
@@ -55,9 +57,8 @@ function switchSession() {
     currentSession = "work";
   }
   saveCurrentSession();
-  sessionDuration =
-    currentSession === "work" ? 1500 : currentSession === "break" ? 300 : 600;
-  timeLeft = sessionDuration;
+  renderSessionDuration();
+  timeLeft = renderSessionDuration();
   savetimeLeft();
   updateSessionLabel();
   updatedTime();
@@ -70,7 +71,12 @@ function updateSessionLabel() {
       : currentSession === "break"
         ? "Break Session"
         : "Long Break Session";
-  checkbox.style.accentColor = currentSession === "work" ? "red": currentSession === "break" ? "green" : "blue";
+  checkbox.style.accentColor =
+    currentSession === "work"
+      ? "red"
+      : currentSession === "break"
+        ? "green"
+        : "blue";
 }
 updateSessionLabel();
 
@@ -164,9 +170,8 @@ reset.addEventListener("click", () => {
   clearInterval(timerInterval);
   alarm.pause();
   alarm.currentTime = 0;
-  sessionDuration =
-    currentSession === "work" ? 1500 : currentSession === "break" ? 300 : 600;
-  timeLeft = sessionDuration;
+  renderSessionDuration();
+  timeLeft = renderSessionDuration();
   savetimeLeft();
   start.disabled = false;
   pause.disabled = true;
