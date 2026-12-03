@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <h1>Pomodoro Timer</h1>
+        <label id="sessionLabel">Work Session</label>
+        <div id="timer">25:00</div>
+        <div class="controls">
+            <button id="start">Start</button>
+            <button id="pause">Pause</button>
+            <button id="reset">Reset</button>
+        </div>
+        <div class="auto-start">
+            <label for="checkbox">Auto-start next session</label>
+            <input id="checkbox" type="checkbox">
+        </div>
+        <p id="counter">Completed Work Sessions: 0</p>
+        <h2>Session History</h2>
+        <div class="history"></div>
+        <div class="clear">
+            <button class="clearHistory">Clear History</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

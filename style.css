@@ -1,0 +1,169 @@
+ *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+ }
+body{
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #121212;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.app-container{
+    position: relative;
+    background: #1e293b;
+    border-radius: 16px;
+    padding: 32px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0px 0px 10px 2px #0f1722;
+    z-index: 2;
+    overflow: hidden;
+}
+.app-container::before{
+    content: "";
+    position: absolute;
+    background: linear-gradient(to left, #0a0f16, #1e293b, rgb(182, 182, 240));
+    width: 200%;
+    aspect-ratio: 1 / 1;
+    top: 50%;
+    left: 50%;
+    right: 0;
+    animation: spin 5s linear infinite;
+    z-index: -1;
+}
+.app-container::after{
+    content: "";
+    position: absolute;
+    background: #1e293b;
+    inset: 10px;
+    border-radius: inherit;
+    z-index: -1;
+
+}
+@keyframes spin {
+    from{
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to{
+        transform:translate(-50%, -50%) rotate(360deg);
+    }
+}
+.app-container h1{
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+.app-container #sessionLabel{
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.2rem;
+    font-weight: bold;
+    font-size: 0.85rem;
+    background: rgba(239, 68, 68, 0.15);
+}
+.app-container #timer{
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin: 0.5rem 0;
+    font-variant-numeric: tabular-nums;
+}
+.app-container .controls{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 0.5rem;
+}
+.controls button{
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    opacity: 0.7;
+}
+.controls button:hover{
+    background: #0f1622;
+    color: white;
+    transform: scale(0.95);
+    opacity: 1;
+}
+.controls button:nth-child(1) {
+    background: #011e4d
+}
+.controls button:nth-child(2) {
+    background: #0e151f;
+    border: 1px solid #122441;
+}
+.controls button:nth-child(3) {
+    background-color: #0e151f;
+    border: 1px solid #122441;
+}
+.controls button:disabled{
+    transform: translateY(-1px);
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+.app-container .auto-start{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer
+}
+.auto-start #checkbox{
+    width: 16px;
+    accent-color: red;
+}
+.app-container #counter{
+    margin: 0.5rem 0;
+    border-top: 1px solid #334155;
+}
+.app-container h2{
+    text-align: left;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+.app-container .history{
+    max-height: 160px;
+    overflow-y: auto;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 8px;
+}
+.app-container .history::-webkit-scrollbar{
+    display: none;
+}
+.history div{
+    background: rgb(15, 23, 42, 0.6);
+    padding: 10px 14px;
+    border-radius: 8px;
+}
+.history p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.history span{
+    color: rgb(31, 252, 31);
+}
+.app-container .clear{
+    text-align: right;
+}
+.clear .clearHistory{
+    background: rgb(252, 24, 24);
+    border: none;
+    padding: 0.3rem;
+    border-radius: 0.2rem;
+    color: white;
+    margin-top: 0.2rem;
+}
